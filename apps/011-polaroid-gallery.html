@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaroid Picture Deck — 100 Ways to Say Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --primary: #f5576c;
+            --font-family: 'Outfit', sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: var(--font-family);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #2b2b2b;
+            padding: 24px;
+        }
+        .book-container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            z-index: 2;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+        .desc {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 24px;
+        }
+        .coupon-stack {
+            position: relative;
+            height: 280px;
+            margin-bottom: 30px;
+        }
+        .coupon {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px dashed var(--primary);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
+            transform-origin: bottom left;
+        }
+        .coupon.swiped {
+            transform: rotate(-45deg) translate(-150%, -100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .coupon-header {
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #888;
+            font-weight: 600;
+        }
+        .coupon-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        .coupon-desc {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        .coupon-footer {
+            font-size: 0.85rem;
+            color: #aaa;
+            font-style: italic;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+        .btn {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 28px;
+            border-radius: 99px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .btn.primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn.primary:hover {
+            background: #fff;
+            color: var(--primary);
+        }
+        .back-link {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #fff;
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <h1>Polaroid Picture Deck</h1>
+        <p class="desc">A deck of Polaroid photo frames with handwritten love quotes.</p>
+        <div class="coupon-stack" id="couponStack">
+            
+        <div class="coupon" style="border:none; padding:15px; background:#fff;">
+            <div style="background:#ddd; width:100%; height:180px; border-radius:8px;"></div>
+            <div class="coupon-title" style="font-size:1.2rem;">First Coffee Date</div>
+        </div>
+        <div class="coupon" style="border:none; padding:15px; background:#fff;">
+            <div style="background:#ccc; width:100%; height:180px; border-radius:8px;"></div>
+            <div class="coupon-title" style="font-size:1.2rem;">Stargazing Night</div>
+        </div>
+    
+        </div>
+        <div class="controls">
+            <button class="btn" id="claimBtn">Redeem Coupon</button>
+            <button class="btn primary" id="nextBtn">Next Coupon</button>
+        </div>
+    </div>
+    <a href="../index.html" class="back-link">← Back to Gallery</a>
+
+    <script>
+        const stack = document.getElementById('couponStack');
+        const nextBtn = document.getElementById('nextBtn');
+        const claimBtn = document.getElementById('claimBtn');
+        
+        let coupons = Array.from(stack.children);
+        let currentIndex = coupons.length - 1;
+
+        // Audio helper
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playChime() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(f, now + i * 0.08);
+                gain.gain.setValueAtTime(0.08, now + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.08);
+                osc.stop(now + i * 0.08 + 0.2);
+            });
+        }
+
+        function spawnConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = Math.random() * window.innerHeight + 'px';
+                confetti.style.backgroundColor = `hsl(${i * 10}, 100%, 70%)`;
+                confetti.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+                document.body.appendChild(confetti);
+                
+                // Animate
+                const destX = (Math.random() - 0.5) * 200;
+                const destY = Math.random() * 300 + 100;
+                
+                confetti.animate([
+                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${destX}px, ${destY}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+                }).onfinish = () => confetti.remove();
+            }
+        }
+
+        claimBtn.addEventListener('click', () => {
+            if (currentIndex >= 0) {
+                playChime();
+                spawnConfetti();
+                const currentCoupon = coupons[currentIndex];
+                currentCoupon.querySelector('.coupon-footer').textContent = '⚡ Redeemed & Locked in Heart ⚡';
+                currentCoupon.style.borderColor = '#2ece7a';
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex >= 0) {
+                coupons[currentIndex].classList.add('swiped');
+                currentIndex--;
+                if (currentIndex < 0) {
+                    nextBtn.textContent = 'All Used';
+                    nextBtn.disabled = true;
+                    claimBtn.disabled = true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

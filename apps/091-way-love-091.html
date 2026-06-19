@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way of Love #091 — 100 Ways to Say Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, hsl(103, 70%, 85%) 0%, hsl(107, 75%, 95%) 100%);
+            --primary: hsl(103, 70%, 50%);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #2b2b2b;
+            padding: 24px;
+            overflow-x: hidden;
+        }
+        .letter-container {
+            background: #fbf8f3;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12), inset 0 0 20px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            position: relative;
+            border: 1px solid #eae5da;
+        }
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+            text-align: center;
+            border-bottom: 1px solid #eae5da;
+            padding-bottom: 16px;
+        }
+        .typewriter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+            white-space: pre-wrap;
+            min-height: 150px;
+        }
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2rem;
+            background-color: var(--primary);
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        .back-link {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="letter-container">
+        <h1 class="title">Way of Love #091</h1>
+        <div class="typewriter-content" id="content"></div>
+    </div>
+    <a href="../index.html" class="back-link">← Back to Gallery</a>
+
+    <script>
+        const rawText = `Writing this simple line to let you know you are loved. (091)\n\nDedicated to Golden.`;
+        const container = document.getElementById('content');
+        let index = 0;
+
+        // Audio helper for typewriter sound
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playClick() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300 + Math.random() * 200, now);
+            gain.gain.setValueAtTime(0.015, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(now + 0.05);
+        }
+
+        function type() {
+            if (index < rawText.length) {
+                const char = rawText[index];
+                if (char === '\n') {
+                    container.innerHTML += '<br>';
+                } else {
+                    container.innerHTML += char;
+                }
+                if (char !== ' ' && char !== '\n') {
+                    playClick();
+                }
+                index++;
+                setTimeout(type, 50 + Math.random() * 50);
+            } else {
+                container.innerHTML += '<span class="cursor"></span>';
+            }
+        }
+
+        // Start typing after a short delay
+        window.addEventListener('load', () => {
+            setTimeout(type, 800);
+        });
+    </script>
+</body>
+</html>

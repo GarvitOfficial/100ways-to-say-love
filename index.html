@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Ways to Say Love — Dedicated to Golden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080512;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #ff4a75;
+            --primary-glow: rgba(255, 74, 117, 0.35);
+            --gold: #d4af37;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ff4a75, #ff8a75, #ffd97b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 40px var(--primary-glow);
+        }
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+        .heart-beat {
+            animation: beat 1.2s infinite;
+            display: inline-block;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+        .stats {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 99px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.8);
+            gap: 8px;
+        }
+        .stats span {
+            color: var(--primary);
+            font-weight: 800;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        .search-box {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 99px;
+            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 74, 117, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .tab {
+            padding: 10px 20px;
+            border-radius: 99px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--card-border);
+            color: rgba(255,255,255,0.7);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .tab:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+        }
+        .tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        .card-glow {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 74, 117, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .card:hover .card-glow {
+            opacity: 1;
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .app-id {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: rgba(255,255,255,0.15);
+            transition: color 0.3s;
+        }
+        .card:hover .app-id {
+            color: var(--primary);
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .badge-letters-messages { background: rgba(118, 75, 162, 0.2); color: #c39eff; border: 1px solid rgba(118, 75, 162, 0.3); }
+        .badge-games-playful { background: rgba(255, 74, 117, 0.2); color: #ff8fa7; border: 1px solid rgba(255, 74, 117, 0.3); }
+        .badge-animations-particles { background: rgba(0, 242, 254, 0.15); color: #8ef7ff; border: 1px solid rgba(0, 242, 254, 0.25); }
+        .badge-virtual-devices { background: rgba(29, 151, 108, 0.2); color: #8effb9; border: 1px solid rgba(29, 151, 108, 0.3); }
+        .badge-counters-calculators { background: rgba(255, 126, 95, 0.2); color: #ffcca8; border: 1px solid rgba(255, 126, 95, 0.3); }
+        .badge-boards-chalk { background: rgba(30, 60, 114, 0.2); color: #8ec3ff; border: 1px solid rgba(30, 60, 114, 0.3); }
+        
+        .app-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+            line-height: 1.3;
+        }
+        .app-desc {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .launch-btn {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.2s ease;
+        }
+        .card:hover .launch-btn {
+            transform: translateX(4px);
+        }
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid var(--card-border);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    
+    <div class="container">
+        <header>
+            <h1 class="title">100 Ways to Say Love</h1>
+            <div class="subtitle">Dedicated to Golden <span class="heart-beat">❤️</span></div>
+            <div class="stats">Progress: <span>100 / 100</span> Complete</div>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search experiences by title or topic...">
+            </div>
+            <div class="filter-tabs">
+                <div class="tab active" data-filter="all">All</div>
+                <div class="tab" data-filter="games-playful">Games & Playful</div>
+                <div class="tab" data-filter="animations-particles">Animations & Particles</div>
+                <div class="tab" data-filter="letters-messages">Letters & Messages</div>
+                <div class="tab" data-filter="virtual-devices">Virtual Devices</div>
+                <div class="tab" data-filter="counters-calculators">Counters & Calculators</div>
+                <div class="tab" data-filter="boards-chalk">Boards & Chalk</div>
+            </div>
+        </div>
+
+        <div class="grid" id="grid">
+            
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/001-valentine.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">001</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Interactive Valentine Card</h3>
+            <p class="app-desc">A beautiful classic interactive proposal card with floating envelope.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/002-arduino.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">002</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">CSS Arduino Uno Board</h3>
+            <p class="app-desc">An incredible CSS-art Arduino Uno board displaying a sweet message.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/003-heart.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">003</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">ThreeJS Heart Shader</h3>
+            <p class="app-desc">WebGL pulsing heart shader rendering 3D graphics of love.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/004-will-you.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">004</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Dodge Will You Proposal</h3>
+            <p class="app-desc">Interactive proposal button that dodges the cursor if they hover 'No'.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/005-catching-hearts.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">005</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Catching Hearts</h3>
+            <p class="app-desc">Move the basket to catch falling hearts and avoid missing them.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/006-love-coupon-book.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">006</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Love Coupon Book</h3>
+            <p class="app-desc">Redeem virtual tickets for cozy hugs, movies, or warm dates.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/007-starry-constellation.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">007</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Starry Constellation</h3>
+            <p class="app-desc">Click around the night sky to connect glowing stars into constellations.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/008-typewriter-confession.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">008</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Typewriter Confession</h3>
+            <p class="app-desc">Sit back and watch a typewriter record heartfelt lines.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/009-retro-vinyl-player.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">009</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Retro Vinyl Player</h3>
+            <p class="app-desc">Spin a vinyl record to play soft visual waves and read romantic lyrics.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/010-way-love-010.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">010</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Way of Love #010</h3>
+            <p class="app-desc">Interactive note board representing cozy memories.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/011-polaroid-gallery.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">011</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Polaroid Picture Deck</h3>
+            <p class="app-desc">A deck of Polaroid photo frames with handwritten love quotes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/012-pulse-wave-visualizer.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">012</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Pulse Wave Visualizer</h3>
+            <p class="app-desc">Interactive canvas drawing pulsing waves that respond to your clicks.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/013-way-love-013.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">013</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Way of Love #013</h3>
+            <p class="app-desc">Interactive canvas star explorer.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/014-firefly-night.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">014</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Firefly Starry Night</h3>
+            <p class="app-desc">Watch ambient glowing fireflies light up a dark background.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/015-relationship-milestones.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">015</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Milestone Timeline</h3>
+            <p class="app-desc">Trace the timeline of relationship markers and days spent.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/016-way-love-016.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">016</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #016</h3>
+            <p class="app-desc">Interactive card to reveal customized confessions.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/017-love-compatibility-meter.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">017</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Compatibility Scanner</h3>
+            <p class="app-desc">Gauge compatibility stats with instant detailed advice.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/018-reasons-sticky-notes.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">018</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Reasons Draggable Notes</h3>
+            <p class="app-desc">Arrange notes list representing reasons you are appreciated.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/019-way-love-019.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">019</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #019</h3>
+            <p class="app-desc">Drag and slide tiles to complete a sweet visual puzzle.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/020-date-decision-wheel.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">020</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Date Decision Wheel</h3>
+            <p class="app-desc">Spin the category dial to help decide your next weekend activity.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/021-love-lanterns.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">021</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Whispering Sky Lanterns</h3>
+            <p class="app-desc">Launch digital paper lanterns into the sky with customized wishes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/022-mood-playlist-matcher.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">022</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Lofi Cassette Playlist</h3>
+            <p class="app-desc">Match the mood tape reels to reveal quote tracks.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/023-heart-puzzle.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">023</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Golden Heart Puzzle</h3>
+            <p class="app-desc">Slide the puzzle tiles to piece back the red heart.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/024-memory-match.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">024</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Cozy Memory Match</h3>
+            <p class="app-desc">A puzzle game to test your match skills and find cute emojis.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/025-way-love-025.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">025</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #025</h3>
+            <p class="app-desc">Scrolling custom typewriter notes dashboard.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/026-pixel-art-marquee.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">026</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Pixel Art Marquee</h3>
+            <p class="app-desc">Spin a retro LED message ticker display.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/027-chalkboard-drawing.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">027</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Chalkboard Sketcher</h3>
+            <p class="app-desc">Draw with chalk style markers on a classroom board.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/028-way-love-028.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">028</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Way of Love #028</h3>
+            <p class="app-desc">Click around a starry field to launch paper lanterns.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/029-emotional-thermometer.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">029</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Affection Thermometer</h3>
+            <p class="app-desc">Slide to heat up the dial and trigger thermal animations.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/030-midnight-thoughts.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">030</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Midnight Thoughts Journal</h3>
+            <p class="app-desc">A late-night letter space for writing down quiet memories.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/031-love-recipe.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">031</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Bake a Cake Recipe</h3>
+            <p class="app-desc">Input names to compute a recipe checklist.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/032-way-love-032.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">032</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Way of Love #032</h3>
+            <p class="app-desc">Draggable corkboard sticky notes panel.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/033-message-bottle.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">033</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Message in a Bottle</h3>
+            <p class="app-desc">Uncork a bottle floating on virtual waves to read a note.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/034-heart-particles-trail.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">034</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Neon Sparkle Trail</h3>
+            <p class="app-desc">Draw trails of heart shapes directly on your screen.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/035-romantic-tic-tac-toe.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">035</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Hearts & Kisses TicTacToe</h3>
+            <p class="app-desc">Classic Tic-Tac-Toe played with heart symbols.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/036-way-love-036.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">036</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #036</h3>
+            <p class="app-desc">Interactive typewriter typing out sweet notes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/037-cupid-arrow.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">037</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Cupid's Target</h3>
+            <p class="app-desc">Help Cupid pop the floating love targets.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/038-way-love-038.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">038</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #038</h3>
+            <p class="app-desc">Virtual scratch card to uncover hidden quotes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/039-love-letter-envelope.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">039</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Envelope Wax Seal</h3>
+            <p class="app-desc">Slide open the red wax seal to pull out a scroll.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/040-way-love-040.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">040</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #040</h3>
+            <p class="app-desc">Play retro cassette ribbons to unlock soundwave quotes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/041-poetry-fridge-magnets.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">041</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Poetry Fridge Magnets</h3>
+            <p class="app-desc">Drag word magnets to form custom poetry lines.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/042-way-love-042.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">042</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Way of Love #042</h3>
+            <p class="app-desc">Scan name matches and evaluate status logs.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/043-way-love-043.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">043</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Way of Love #043</h3>
+            <p class="app-desc">Draggable notes board dedicated to cozy topics.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/044-way-love-044.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">044</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #044</h3>
+            <p class="app-desc">Basket catching game with customizable targets.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/045-relationship-stats.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">045</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Stats Dashboard</h3>
+            <p class="app-desc">Check dashboard telemetry indicators of love parameters.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/046-geometric-kaleidoscope.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">046</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Geometric Kaleidoscope</h3>
+            <p class="app-desc">Click to generate gorgeous symmetrical patterns of glowing vector particles.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/047-way-love-047.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">047</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #047</h3>
+            <p class="app-desc">Sleek mechanical typewriter notes generator.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/048-way-love-048.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">048</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #048</h3>
+            <p class="app-desc">Vinyl record player spinning romantic tracks.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/049-way-love-049.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">049</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #049</h3>
+            <p class="app-desc">Interact with scratch off surfaces to find sweet notes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/050-retro-pager.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">050</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">80s Pocket Pager</h3>
+            <p class="app-desc">Send romantic pager codes and translate them.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/051-hologram-projection.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">051</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Hologram Transmitter</h3>
+            <p class="app-desc">Rotate a cybernetic holographic data projection.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/052-way-love-052.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">052</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #052</h3>
+            <p class="app-desc">Heart layout sliding tile puzzle.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/053-way-love-053.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">053</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Way of Love #053</h3>
+            <p class="app-desc">Neo-brutalist scanner checking relationship statistics.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/054-way-love-054.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">054</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Way of Love #054</h3>
+            <p class="app-desc">Corkboard organizer notes workspace.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/055-love-maze.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">055</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Heart Labyrinth</h3>
+            <p class="app-desc">Solve the sliding board to align the hearts.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/056-whack-a-heart.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">056</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Tap the Love</h3>
+            <p class="app-desc">A fast paced reaction game to catch appearing hearts.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/057-way-love-057.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">057</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Way of Love #057</h3>
+            <p class="app-desc">Draw vector glowing lines on an interactive star field.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/058-way-love-058.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">058</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #058</h3>
+            <p class="app-desc">A customized paper typewriter layout script.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/059-way-love-059.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">059</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #059</h3>
+            <p class="app-desc">Retro turntable vinyl player with rotating record disk.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/060-way-love-060.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">060</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #060</h3>
+            <p class="app-desc">Scratch panel card with warm love notes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/061-way-love-061.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">061</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Way of Love #061</h3>
+            <p class="app-desc">Launch customized sky lanterns in canvas physics.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/062-way-love-062.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">062</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #062</h3>
+            <p class="app-desc">Flip cassette spools to read dialogue records.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/063-glowing-jellyfish.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">063</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Bioluminescence Symphony</h3>
+            <p class="app-desc">Click to draw glowing sea jellyfish moving in slow ocean currents.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/064-way-love-064.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">064</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Way of Love #064</h3>
+            <p class="app-desc">Calculate affinity points using visual meter gauges.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/065-way-love-065.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">065</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Way of Love #065</h3>
+            <p class="app-desc">Interactive draggable post-it board.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/066-way-love-066.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">066</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #066</h3>
+            <p class="app-desc">Falling heart basket game with neon targets.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/067-way-love-067.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">067</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #067</h3>
+            <p class="app-desc">Coupon booklet stack with swipe away animations.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/068-postcard-creator.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">068</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Vintage Postcard</h3>
+            <p class="app-desc">Write a note on a retro postage card complete with stamps.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/069-love-physics-sandbox.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">069</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Gravitational Sandbox</h3>
+            <p class="app-desc">Bouncy neon spheres that collide and link under virtual gravity.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/070-way-love-070.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">070</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #070</h3>
+            <p class="app-desc">Play vinyl disks to generate sweet lyrics text.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/071-way-love-071.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">071</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #071</h3>
+            <p class="app-desc">Silver layout scratcher board card.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/072-way-love-072.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">072</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Way of Love #072</h3>
+            <p class="app-desc">Type wishes and send sky lanterns floating up.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/073-love-tracker-dashboard.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">073</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Gold Habits Checklist</h3>
+            <p class="app-desc">Complete scanning questions to verify your habit scores.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/074-way-love-074.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">074</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #074</h3>
+            <p class="app-desc">Sliding tiles layout to complete heart puzzles.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/075-rose-petals-wind.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">075</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Petal Wind Chime</h3>
+            <p class="app-desc">Drifting digital sakura petals responding to mouse clicks.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/076-way-love-076.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">076</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Way of Love #076</h3>
+            <p class="app-desc">Drag items across a corkboard workspace layout.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/077-way-love-077.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">077</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #077</h3>
+            <p class="app-desc">Basket catching game scoring heart items.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/078-way-love-078.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">078</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #078</h3>
+            <p class="app-desc">Redeem customizable coupon book cards.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/079-retro-chat-room.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">079</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Old AOL Chat Room</h3>
+            <p class="app-desc">Simulate a retro instant messenger conversation.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/080-sparkler-writing.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">080</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Midnight Sparklers</h3>
+            <p class="app-desc">Draw directly in the dark using sparkling embers.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/081-way-love-081.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">081</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #081</h3>
+            <p class="app-desc">Turntable player interface with custom soundtracks.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/082-way-love-082.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">082</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #082</h3>
+            <p class="app-desc">Rub out silver scratch panels to read hidden notes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/083-doodle-board.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">083</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Luminous Glow Board</h3>
+            <p class="app-desc">Glow brush whiteboard that leaves fading neon marks.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/084-way-love-084.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">084</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #084</h3>
+            <p class="app-desc">Insert tapes to spin dialogue cassettes.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/085-way-love-085.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">085</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #085</h3>
+            <p class="app-desc">Slide tiles to fix the neon heart outline puzzle.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/086-way-love-086.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">086</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Way of Love #086</h3>
+            <p class="app-desc">Evaluate scanner stats dashboard for couples.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="boards-chalk" onclick="window.open('apps/087-way-love-087.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">087</span>
+                <span class="badge badge-boards-chalk">Boards & Chalk</span>
+            </div>
+            <h3 class="app-title">Way of Love #087</h3>
+            <p class="app-desc">Drag notes representing cozy letters layout.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/088-way-love-088.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">088</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #088</h3>
+            <p class="app-desc">Catch heart shapes falling on a styled background.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/089-way-love-089.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">089</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #089</h3>
+            <p class="app-desc">Redeemable coupon codes index book.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="animations-particles" onclick="window.open('apps/090-way-love-090.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">090</span>
+                <span class="badge badge-animations-particles">Animations & Particles</span>
+            </div>
+            <h3 class="app-title">Way of Love #090</h3>
+            <p class="app-desc">Interactive neon starry constellation builder.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/091-way-love-091.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">091</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #091</h3>
+            <p class="app-desc">Paper typewriter simulating confessions live.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/092-way-love-092.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">092</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #092</h3>
+            <p class="app-desc">Turntable vinyl spin deck with playlist selectors.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/093-way-love-093.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">093</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">Way of Love #093</h3>
+            <p class="app-desc">Scratch ticket to unlock hidden romantic poetry lines.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/094-heart-maze-path.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">094</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Connect the Labyrinth</h3>
+            <p class="app-desc">Align the tiles to clear the maze path.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/095-way-love-095.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">095</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Way of Love #095</h3>
+            <p class="app-desc">Cassette player reels loading customized lyrics text.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/096-way-love-096.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">096</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #096</h3>
+            <p class="app-desc">Slide pieces to assemble a neon heart canvas.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="counters-calculators" onclick="window.open('apps/097-way-love-097.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">097</span>
+                <span class="badge badge-counters-calculators">Counters & Calculators</span>
+            </div>
+            <h3 class="app-title">Way of Love #097</h3>
+            <p class="app-desc">Run statistics calculations check for relationship scores.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="virtual-devices" onclick="window.open('apps/098-vintage-radio.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">098</span>
+                <span class="badge badge-virtual-devices">Virtual Devices</span>
+            </div>
+            <h3 class="app-title">Antique Tube Radio</h3>
+            <p class="app-desc">Tune static dial frequencies to unlock hidden cozy poems.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="games-playful" onclick="window.open('apps/099-way-love-099.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">099</span>
+                <span class="badge badge-games-playful">Games & Playful</span>
+            </div>
+            <h3 class="app-title">Way of Love #099</h3>
+            <p class="app-desc">Heart basket game capturing neon tokens.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        <div class="card" data-category="letters-messages" onclick="window.open('apps/100-golden-love-letter.html', '_self')">
+            <div class="card-glow"></div>
+            <div class="card-top">
+                <span class="app-id">100</span>
+                <span class="badge badge-letters-messages">Letters & Messages</span>
+            </div>
+            <h3 class="app-title">The Golden Love Letter</h3>
+            <p class="app-desc">The grand finale - a beautifully styled wax-seal golden envelope dedicated to Golden.</p>
+            <div class="launch-btn">Launch Experience →</div>
+        </div>
+    
+        </div>
+
+        <footer>
+            <p>From proposals and confessions to love letters and countdowns.</p>
+            <p style="margin-top:8px; font-size:0.8rem; opacity:0.7;">Made with ❤ by GarvitOfficial</p>
+        </footer>
+    </div>
+
+    <script>
+        // Floating Heart Particles on Background Canvas
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        class HeartParticle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height;
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + 20;
+                this.size = Math.random() * 8 + 4;
+                this.speed = Math.random() * 0.8 + 0.4;
+                this.opacity = Math.random() * 0.4 + 0.15;
+                this.sway = Math.random() * 100;
+            }
+            update() {
+                this.y -= this.speed;
+                this.x += Math.sin(this.y / 40 + this.sway) * 0.25;
+                if (this.y < -20) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 74, 117, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particles = [];
+        for (let i = 0; i < 40; i++) {
+            particles.push(new HeartParticle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Search & Filter functionality
+        const searchInput = document.getElementById('search');
+        const tabs = document.querySelectorAll('.tab');
+        const cards = document.querySelectorAll('.card');
+
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        function filterCards() {
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('.app-title').textContent.toLowerCase();
+                const desc = card.querySelector('.app-desc').textContent.toLowerCase();
+                
+                const matchesFilter = activeFilter === 'all' || category === activeFilter;
+                const matchesSearch = title.includes(searchQuery) || desc.includes(searchQuery);
+
+                if (matchesFilter && matchesSearch) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            filterCards();
+        });
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                activeFilter = tab.getAttribute('data-filter');
+                filterCards();
+            });
+        });
+    </script>
+</body>
+</html>

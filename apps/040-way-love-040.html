@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way of Love #040 — 100 Ways to Say Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, hsl(160, 70%, 85%) 0%, hsl(320, 75%, 95%) 100%);
+            --primary: hsl(160, 70%, 50%);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #2b2b2b;
+            padding: 24px;
+        }
+        .player-box {
+            background: #fff;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+            text-align: center;
+            width: 100%;
+            max-width: 440px;
+        }
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+        .desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .cassette {
+            background: #2b2b2b;
+            border-radius: 12px;
+            padding: 16px;
+            width: 280px;
+            height: 170px;
+            margin: 0 auto 24px;
+            position: relative;
+            border: 4px solid #111;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .label {
+            background: #fff;
+            width: 100%;
+            height: 80px;
+            border-radius: 6px;
+            border: 2px solid var(--primary);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .label-text {
+            font-family: 'VT323', monospace;
+            font-size: 1.4rem;
+            letter-spacing: 0.05em;
+            color: #111;
+            border-bottom: 1.5px dashed var(--primary);
+            text-align: left;
+        }
+        .spools {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+        }
+        .spool {
+            width: 36px;
+            height: 36px;
+            background: radial-gradient(circle, #fff 25%, #111 26%, #111 70%, #fff 71%);
+            border-radius: 50%;
+            border: 2px solid #555;
+            animation: spin 3s linear infinite;
+            animation-play-state: paused;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .tape-running .spool {
+            animation-play-state: running;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+        .quote {
+            margin-top: 24px;
+            font-size: 1.1rem;
+            font-style: italic;
+            min-height: 60px;
+            color: #444;
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-link {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="player-box">
+        <h1>Way of Love #040</h1>
+        <p class="desc">Discover romantic interaction #040 created to express affection.</p>
+        
+        <div class="cassette" id="cassette">
+            <div class="label">
+                <div class="label-text" id="labelVal">TAPE VOL 040</div>
+                <div class="spools">
+                    <div class="spool"></div>
+                    <div class="spool"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="playBtn">Play Tape</button>
+            <button class="btn" id="skipBtn" style="background:#555;">Next Message</button>
+        </div>
+
+        <div class="quote" id="quoteVal">Click Play to spin the reels and read.</div>
+    </div>
+    <a href="../index.html" class="back-link">← Back to Gallery</a>
+
+    <script>
+        const playBtn = document.getElementById('playBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const cassette = document.getElementById('cassette');
+        const quoteVal = document.getElementById('quoteVal');
+        
+        let playing = false;
+        const quotes = ['Golden: Dialogue #040', 'Me: Response #040'];
+        let index = 0;
+
+        // Audio helper
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let loopNode;
+
+        function startLofi() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            function playChord(time) {
+                [196.00, 261.63, 329.63, 392.00].forEach(f => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, time);
+                    gain.gain.setValueAtTime(0.04, time);
+                    gain.gain.exponentialRampToValueAtTime(0.001, time + 2.5);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(time);
+                    osc.stop(time + 2.5);
+                });
+            }
+
+            playChord(audioCtx.currentTime);
+            loopNode = setInterval(() => {
+                if (playing) playChord(audioCtx.currentTime);
+            }, 3000);
+        }
+
+        playBtn.addEventListener('click', () => {
+            playing = !playing;
+            if (playing) {
+                playBtn.textContent = 'Pause';
+                cassette.classList.add('tape-running');
+                quoteVal.textContent = `"${quotes[index]}"`;
+                startLofi();
+            } else {
+                playBtn.textContent = 'Play';
+                cassette.classList.remove('tape-running');
+                quoteVal.textContent = 'Reels paused.';
+                clearInterval(loopNode);
+            }
+        });
+
+        skipBtn.addEventListener('click', () => {
+            if (playing) {
+                index = (index + 1) % quotes.length;
+                quoteVal.textContent = `"${quotes[index]}"`;
+            }
+        });
+    </script>
+</body>
+</html>

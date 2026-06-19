@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100. The Golden Love Letter — Dedicated to Golden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4af37; /* Gold */
+            --bg-gradient: linear-gradient(135deg, #111 0%, #2a2205 100%);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 24px;
+            overflow: hidden;
+        }
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #d4af37;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .wax-seal {
+            width: 60px;
+            height: 60px;
+            background: #8b0000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: #d4af37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            border: 2px solid #a30000;
+            z-index: 5;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .letter-content {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 90%;
+            max-width: 550px;
+            background: #fffef0;
+            color: #111;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.8);
+            display: none;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            border: 4px solid #d4af37;
+        }
+        .letter-content.open {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .letter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #b8860b;
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #f0e68c;
+            padding-bottom: 12px;
+        }
+        .letter-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+        .close-btn {
+            background: #b8860b;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 600;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(184,134,11,0.3);
+        }
+        .close-btn:hover {
+            background: #d4af37;
+        }
+        .back-link {
+            margin-top: 40px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s;
+            z-index: 10;
+        }
+        .back-link:hover {
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="margin-bottom: 30px; font-weight: 800; text-shadow: 0 0 10px rgba(212,175,55,0.4);">The Grand Finale</h1>
+    
+    <div class="envelope-container" id="envContainer">
+        <div class="envelope" id="envelope">
+            <div class="wax-seal">❤</div>
+        </div>
+    </div>
+
+    <div class="letter-content" id="letter">
+        <h1 class="letter-title">To Golden, My True North</h1>
+        <p class="letter-body">
+            This repository, from the very first proposal code to this final golden page, is a testament to the endless ways love can be expressed. Coding is details, logic, and structure — but when directed to you, it transforms into art, magic, and poetry. Thank you for being the inspiration behind every line, every pulse, and every pixel. Here is to 100 ways, and an infinity more, of saying: I love you.
+        </p>
+        <button class="close-btn" id="closeBtn">Seal it back</button>
+    </div>
+
+    <a href="../index.html" class="back-link">← Back to Gallery</a>
+
+    <script>
+        const envContainer = document.getElementById('envContainer');
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // Audio helper
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playChime() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(f, now + i * 0.08);
+                gain.gain.setValueAtTime(0.06, now + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.08);
+                osc.stop(now + i * 0.08 + 0.3);
+            });
+        }
+
+        envContainer.addEventListener('click', () => {
+            playChime();
+            envelope.style.transform = 'rotateX(180deg) scale(0.8)';
+            setTimeout(() => {
+                letter.classList.add('open');
+            }, 600);
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            letter.classList.remove('open');
+            setTimeout(() => {
+                envelope.style.transform = 'none';
+            }, 400);
+        });
+    </script>
+</body>
+</html>

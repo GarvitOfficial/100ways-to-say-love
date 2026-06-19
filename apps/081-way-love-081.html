@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way of Love #081 — 100 Ways to Say Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, hsl(333, 70%, 85%) 0%, hsl(297, 75%, 95%) 100%);
+            --primary: hsl(333, 70%, 50%);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 24px;
+        }
+        .turntable {
+            background: #2b2b2b;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+        p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+        .record-holder {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 30px;
+        }
+        .record {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #333 30%, #111 31%, #111 60%, #333 61%, #111 90%);
+            border-radius: 50%;
+            position: absolute;
+            top: 0; left: 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: spin 3s linear infinite;
+            animation-play-state: paused;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .record::after {
+            content: '';
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            border: 4px solid #fff;
+        }
+        .center-dot {
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 5;
+        }
+        .arm {
+            position: absolute;
+            top: 40px; right: 50px;
+            width: 15px;
+            height: 110px;
+            background: #ccc;
+            border-radius: 4px;
+            transform-origin: top center;
+            transform: rotate(-15deg);
+            transition: transform 0.5s ease;
+            z-index: 10;
+        }
+        .arm.playing {
+            transform: rotate(20deg);
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 99px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        }
+        .lyrics {
+            margin-top: 24px;
+            font-size: 1.1rem;
+            font-style: italic;
+            min-height: 50px;
+            line-height: 1.5;
+            color: #ffdae0;
+        }
+        .back-link {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="turntable">
+        <h1>Way of Love #081</h1>
+        <p>Discover romantic interaction #081 created to express affection.</p>
+        <div class="record-holder">
+            <div class="record" id="record">
+                <div class="center-dot"></div>
+            </div>
+            <div class="arm" id="arm"></div>
+        </div>
+        <button class="btn" id="playBtn">Play Song</button>
+        <div class="lyrics" id="lyrics">♫ Music is the language of love ♫</div>
+    </div>
+    <a href="../index.html" class="back-link">← Back to Gallery</a>
+
+    <script>
+        const playBtn = document.getElementById('playBtn');
+        const record = document.getElementById('record');
+        const arm = document.getElementById('arm');
+        const lyrics = document.getElementById('lyrics');
+
+        let isPlaying = false;
+        const lyricsList = ["'Resonating track #081'", "'Shared notes across space and time'"];
+        let lyricIdx = 0;
+        let lyricTimer;
+
+        // Sound generator
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let loopNode;
+
+        function startBGM() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            // Create soft melodic notes loop using standard Web Audio
+            const now = audioCtx.currentTime;
+            
+            function playNote(freq, time) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, time);
+                gain.gain.setValueAtTime(0.06, time);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + 1.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(time);
+                osc.stop(time + 1.2);
+            }
+
+            let step = 0;
+            const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+            
+            loopNode = setInterval(() => {
+                if (!isPlaying) return;
+                const freq = melody[step % melody.length];
+                playNote(freq, audioCtx.currentTime);
+                step++;
+            }, 800);
+        }
+
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playBtn.textContent = 'Pause Song';
+                record.style.animationPlayState = 'running';
+                arm.classList.add('playing');
+                startBGM();
+                
+                // Animate lyrics
+                lyricIdx = 0;
+                lyrics.textContent = lyricsList[lyricIdx];
+                lyricTimer = setInterval(() => {
+                    lyricIdx = (lyricIdx + 1) % lyricsList.length;
+                    lyrics.textContent = lyricsList[lyricIdx];
+                }, 3000);
+            } else {
+                playBtn.textContent = 'Play Song';
+                record.style.animationPlayState = 'paused';
+                arm.classList.remove('playing');
+                clearInterval(lyricTimer);
+                clearInterval(loopNode);
+                lyrics.textContent = '♫ Paused ♫';
+            }
+        });
+    </script>
+</body>
+</html>

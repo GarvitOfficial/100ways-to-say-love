@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way of Love #097 — 100 Ways to Say Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, hsl(181, 70%, 85%) 0%, hsl(209, 75%, 95%) 100%);
+            --primary: hsl(181, 70%, 50%);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #2b2b2b;
+            padding: 24px;
+        }
+        .panel {
+            background: #fff;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+        }
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+        .desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        input {
+            padding: 12px 18px;
+            border-radius: 99px;
+            border: 2px solid #eaeaea;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            border-color: var(--primary);
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 99px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .gauge-container {
+            margin-top: 24px;
+            display: none;
+        }
+        .meter {
+            background: #f0f0f0;
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .fill {
+            background: var(--primary);
+            height: 100%;
+            width: 0%;
+            transition: width 2s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        .score {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .verdict {
+            font-size: 1.05rem;
+            color: #444;
+            line-height: 1.5;
+        }
+        .back-link {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h1>Way of Love #097</h1>
+        <p class="desc">Discover romantic interaction #097 created to express affection.</p>
+        
+        <div class="inputs">
+            <input type="text" id="name1" placeholder="Your Name">
+            <input type="text" id="name2" placeholder="Golden">
+        </div>
+
+        <button class="btn" id="calcBtn">Scan Love Compatibility</button>
+
+        <div class="gauge-container" id="gaugeContainer">
+            <div class="score" id="scoreVal">0%</div>
+            <div class="meter">
+                <div class="fill" id="fill"></div>
+            </div>
+            <div class="verdict" id="verdict">Analyzing match parameters...</div>
+        </div>
+    </div>
+    <a href="../index.html" class="back-link">← Back to Gallery</a>
+
+    <script>
+        const calcBtn = document.getElementById('calcBtn');
+        const name1 = document.getElementById('name1');
+        const name2 = document.getElementById('name2');
+        const gaugeContainer = document.getElementById('gaugeContainer');
+        const scoreVal = document.getElementById('scoreVal');
+        const fill = document.getElementById('fill');
+        const verdict = document.getElementById('verdict');
+
+        // Audio helper
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(freq, dur=0.1) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + dur);
+        }
+
+        calcBtn.addEventListener('click', () => {
+            if (!name1.value.trim() || !name2.value.trim()) {
+                alert('Please fill both name fields!');
+                return;
+            }
+
+            gaugeContainer.style.display = 'block';
+            calcBtn.disabled = true;
+
+            // Scanning sound triggers
+            let ticks = 0;
+            const scanInterval = setInterval(() => {
+                ticks++;
+                playBeep(440 + ticks * 40, 0.08);
+                if (ticks >= 15) {
+                    clearInterval(scanInterval);
+                    // Match score calculation (always 95% - 100% for fun, romantic vibes)
+                    const finalScore = 95 + Math.floor(Math.random() * 6);
+                    fill.style.width = finalScore + '%';
+                    
+                    // Count up score display
+                    let scoreCount = 0;
+                    const countInterval = setInterval(() => {
+                        scoreCount++;
+                        scoreVal.textContent = scoreCount + '%';
+                        if (scoreCount >= finalScore) {
+                            clearInterval(countInterval);
+                            playBeep(659.25, 0.3);
+                            verdict.textContent = "Score matches perfectly! (097)";
+                            calcBtn.disabled = false;
+                        }
+                    }, 20);
+                }
+            }, 120);
+        });
+    </script>
+</body>
+</html>
